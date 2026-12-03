@@ -149,7 +149,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   onPressed: () => Navigator.of(context).pop(),
                   icon: const Icon(Icons.arrow_back, size: 18),
                   label: const Text('Voltar para o login'),
-                  style: TextButton.styleFrom(foregroundColor: AppColors.gold),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.appAccentColor,
+                  ),
                 ),
               ),
             ],

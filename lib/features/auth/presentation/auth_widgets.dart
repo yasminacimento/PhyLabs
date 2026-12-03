@@ -95,9 +95,13 @@ class AuthPanel extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(22, 24, 22, 22),
       decoration: BoxDecoration(
-        color: AppColors.deepBlue.withValues(alpha: 0.72),
+        color: context.isDarkTheme
+            ? AppColors.deepBlue.withValues(alpha: 0.94)
+            : Colors.white.withValues(alpha: 0.97),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AppColors.blue.withValues(alpha: 0.38)),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outline.withValues(alpha: 0.45),
+        ),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.2),
@@ -138,8 +142,8 @@ class AuthPrimaryButton extends StatelessWidget {
       child: FilledButton(
         onPressed: onPressed,
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.gold,
-          foregroundColor: AppColors.navy,
+          backgroundColor: Theme.of(context).colorScheme.primary,
+          foregroundColor: Theme.of(context).colorScheme.onPrimary,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

@@ -32,16 +32,18 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     if (_emailController.text.trim().toLowerCase() == 'teste' &&
         _passwordController.text == 'teste') {
-      Navigator.of(context)
-          .pushReplacementNamed(HomeScreen.routeName, arguments: 'Teste');
+      Navigator.of(
+        context,
+      ).pushReplacementNamed(HomeScreen.routeName, arguments: 'Teste');
       return;
     }
     _showMessage('Login ainda não conectado a um serviço de autenticação.');
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
   }
 
   @override
@@ -101,10 +103,12 @@ class _LoginScreenState extends State<LoginScreen> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () =>
-                      Navigator.of(context)
-                          .pushNamed(ForgotPasswordScreen.routeName),
-                  style: TextButton.styleFrom(foregroundColor: AppColors.gold),
+                  onPressed: () => Navigator.of(
+                    context,
+                  ).pushNamed(ForgotPasswordScreen.routeName),
+                  style: TextButton.styleFrom(
+                    foregroundColor: context.appAccentColor,
+                  ),
                   child: const Text('Esqueci minha senha'),
                 ),
               ),
@@ -114,18 +118,18 @@ class _LoginScreenState extends State<LoginScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Flexible(
+                  Flexible(
                     child: Text(
                       'Ainda não tem uma conta?',
-                      style: TextStyle(color: AppColors.muted),
+                      style: TextStyle(color: context.appMutedText),
                     ),
                   ),
                   TextButton(
-                    onPressed: () =>
-                        Navigator.of(context)
-                            .pushNamed(RegisterScreen.routeName),
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).pushNamed(RegisterScreen.routeName),
                     style: TextButton.styleFrom(
-                      foregroundColor: AppColors.gold,
+                      foregroundColor: context.appAccentColor,
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                     ),
                     child: const Text('Criar conta'),
